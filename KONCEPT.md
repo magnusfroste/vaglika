@@ -1,4 +1,4 @@
-# Balansvågen — koncept
+# Väg lika (balansvågen) — koncept
 
 **Mål (en sak):** likhetstecknets betydelse — att båda sidor om "=" ska vara lika mycket — och att ett
 obekant tal kan stå som en symbol och räknas fram.
