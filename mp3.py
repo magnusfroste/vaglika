@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mp3.py — färdiga röstfiler för Fler eller färre?. Läs stemmer.json (generate.py).
+"""mp3.py — färdiga röstfiler för Väg lika. Läs stemmer.json (generate.py).
 Kör: python3 mp3.py"""
 import hashlib
 import json
