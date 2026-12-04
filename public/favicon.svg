@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fler eller färre?">
+  <rect width="64" height="64" rx="14" fill="#1F5F8B"/>
+  <rect x="27" y="9" width="6" height="9" rx="3" fill="#6E4526"/>
+  <rect x="15" y="15" width="34" height="12" rx="6" fill="#6E4526"/>
+  <ellipse cx="32" cy="37" rx="14" ry="12" fill="#B97A45"/>
+  <path d="M22 45 L42 45 L32 55 Z" fill="#B97A45"/>
+</svg>

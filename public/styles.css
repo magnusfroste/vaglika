@@ -1,0 +1,119 @@
+:root {
+  --papper: #FBF7EF;
+  --papper2: #F3ECDD;
+  --bläck: #2E2A26;
+  --accent: #1F5F8B;
+  --accent-ljus: #DCE9F2;
+  --guld: #F2B01E;
+  --grön: #3E8E5A;
+  --grön-ljus: #E6F2EA;
+  --röd: #C4453C;
+  --dämpad: #6B645C;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: var(--papper); color: var(--bläck);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%; touch-action: manipulation; overscroll-behavior: none;
+}
+body { display: flex; flex-direction: column; height: 100dvh; }
+
+/* ---------- start ---------- */
+#startskarm { position: fixed; inset: 0; overflow-y: auto; background: var(--papper); z-index: 20; }
+.startinre { max-width: 760px; margin: 0 auto; padding: 16px 20px 40px; text-align: center; }
+#startkotte svg { width: 96px; height: 112px; }
+h1 { font-size: 2.1rem; margin: 4px 0 8px; letter-spacing: -.5px; }
+.starttext { font-size: 1.05rem; line-height: 1.5; margin: 0 auto 14px; max-width: 34em; }
+.starttext.liten { color: var(--dämpad); font-size: .95rem; }
+.play {
+  font-size: 1.4rem; font-weight: 700; padding: 16px 56px; min-height: 60px;
+  border: 0; border-radius: 999px; background: var(--accent); color: #fff; cursor: pointer;
+  box-shadow: 0 4px 0 #17456a;
+}
+.play:active { transform: translateY(2px); box-shadow: 0 2px 0 #17456a; }
+.larare { text-align: left; margin-top: 26px; border-top: 1px solid #E2D8C6; padding-top: 14px; }
+.larare h2 { font-size: 1.05rem; margin: 0 0 6px; }
+.larare p { font-size: .92rem; line-height: 1.5; color: #4A453F; margin: 0 0 8px; }
+
+/* ---------- hud ---------- */
+#hud {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px 6px calc(92px + env(safe-area-inset-left));
+}
+#hudVanster { display: flex; align-items: center; gap: 8px; }
+#nivaKnapp {
+  font-size: 1rem; font-weight: 600; padding: 8px 14px; min-height: 44px;
+  border: 1.5px solid #CFC3AC; border-radius: 12px; background: var(--papper2); color: var(--bläck); cursor: pointer;
+}
+.stjarna { color: var(--guld); font-size: 1.4rem; }
+#stjarnText { font-size: 1.25rem; font-weight: 700; }
+#prickar { display: flex; gap: 6px; margin-left: auto; }
+#prickar i { width: 11px; height: 11px; border-radius: 50%; background: #DDD3C0; }
+#prickar i.klar { background: var(--grön); }
+#prickar i.nu { background: var(--accent); }
+#ljud {
+  min-width: 48px; min-height: 48px; font-size: 1.35rem; border: 1.5px solid #CFC3AC;
+  border-radius: 12px; background: var(--papper2); cursor: pointer;
+}
+
+/* ---------- spel ---------- */
+#spel { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; padding: 0 16px 10px; }
+#fragaRad { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 2px 0 4px; }
+#spelkotte svg { width: 50px; height: 58px; display: block; }
+#fraga {
+  width: 54px; height: 54px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--accent-ljus); border: 2px solid var(--accent);
+}
+#fragaTecken { font-size: 1.9rem; font-weight: 700; color: var(--accent); line-height: 1; }
+
+#vagRuta { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+#vagen { width: 100%; height: 100%; display: block; }
+
+#kortRad { flex: 0 0 auto; display: flex; gap: 12px; padding: 4px 0 2px; }
+.kort {
+  flex: 1 1 0; min-width: 0; min-height: 88px; font-family: inherit;
+  font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 700; color: var(--bläck);
+  border: 3px solid #CFC3AC; border-radius: 20px; background: #fff; cursor: pointer;
+  transition: background .15s;
+}
+.kort:active { background: var(--papper2); }
+.kort.ratt { border-color: var(--grön); background: var(--grön-ljus); }
+.kort.fel { border-color: var(--röd); background: #F8E5E3; }
+.kort.hint { animation: puls 1.1s ease-in-out infinite; border-color: var(--accent); }
+@keyframes puls { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+#svarText { flex: 0 0 auto; min-height: 2.6em; margin: 6px 0 0; font-size: clamp(1rem, 2.3vw, 1.2rem); line-height: 1.35; text-align: center; }
+#svarText.ok { color: var(--grön); font-weight: 600; }
+#svarText.fel { color: var(--röd); }
+#svarText.tips { color: var(--accent); font-weight: 600; }
+
+/* låg skärm: mindre luft, lägre kort */
+@media (max-height: 620px) {
+  .kort { min-height: 68px; }
+  #spelkotte svg { width: 40px; height: 47px; }
+  #fraga { width: 44px; height: 44px; }
+}
+
+/* ---------- slutruta ---------- */
+#ruta { position: fixed; inset: 0; background: var(--papper); z-index: 30; display: grid; place-items: center; }
+.ruteinre { text-align: center; padding: 20px; }
+#rutaKotte svg { width: 120px; height: 140px; }
+#rutaText { font-size: 1.7rem; font-weight: 700; margin: 6px 0; }
+#rutaSiffra { font-size: 2rem; color: var(--guld); font-weight: 700; margin-bottom: 18px; }
+#rutaKnapp {
+  width: 84px; height: 84px; border-radius: 50%; font-size: 2rem; border: 0;
+  background: var(--accent); color: #fff; cursor: pointer;
+}
+
+/* skålen som väntar på ett tal */
+#vagen path.fragor { stroke: var(--accent); stroke-dasharray: 9 7; stroke-width: 5; }
+#vagen text.fragor { fill: var(--accent); animation: andas 1.6s ease-in-out infinite; }
+@keyframes andas { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .kort.hint { animation: none; outline: 4px solid var(--accent); }
+  .kort { transition: none; }
+  #vagen text.fragor { animation: none; }
+}
