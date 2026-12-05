@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """mp3.py — färdiga röstfiler för Väg lika. Läs stemmer.json (generate.py).
+The files in public/ljud were re-recorded with Shipholm's voice `malin` (ElevenLabs) under the
+same names; this script (edge-tts) only makes files for new lines.
 Kör: python3 mp3.py"""
 import hashlib
 import json

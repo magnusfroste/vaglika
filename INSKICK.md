@@ -29,4 +29,4 @@ konton, ingen reklam, inga länkar ut och inga uppgifter om barn.
 
 **URL:** https://vaglika.shipholm.dev
 **Kortbild:** `public/kort.png` (1200×900, spelmoment: 3 + 4 = ?, tom skål med frågetecken)
-**Röst:** 39 förinspelade mp3 (sv-SE-Sofie), ingen talsyntes i koden.
+**Röst:** 39 förinspelade mp3 (Malin, ElevenLabs), ingen talsyntes i koden.
