@@ -92,7 +92,9 @@ ok('kotten.js-händelserna round_start/round_done/level/hint/sound_off', ['round
 ok('touch-action i stilmallen', /touch-action:\s*manipulation/.test(fs.readFileSync(path.join(__dirname, 'public', 'styles.css'), 'utf8')));
 ok('Lgr22-citat MA.1-3.2.1 ordagrant', html.includes('Matematiska likheter och likhetstecknets betydelse.'));
 ok('Lgr22-citat MA.1-3.2.2 ordagrant', html.includes('Obekanta tal och hur de kan betecknas med en symbol.'));
-ok('inga tredjepartsadresser utom kotten.js', !/https?:\/\/(?!www\.w3\.org)/.test(app) && (html.match(/https?:\/\/[^"']+/g) || []).every(u => u.includes('skolappar.org/kotten.js')));
+/* canonical, og:url och delningsbild (appens egen adress och katalogens bild) och länken till katalogsidan är metadata och länkar, inget som laddas */
+const DELNING = /(href|content)="https:\/\/(vaglika|www)\.skolappar\.org\/[^"]*"/g;
+ok('inga tredjepartsadresser utom kotten.js', !/https?:\/\/(?!www\.w3\.org)/.test(app) && (html.replace(DELNING, '').match(/https?:\/\/[^"']+/g) || []).every(u => u.includes('skolappar.org/kotten.js')));
 
 console.log(`\n${koll} kontroller, ${fel} fel`);
 process.exit(fel ? 1 : 0);
